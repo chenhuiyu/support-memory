@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Memory — Never Solve It Twice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6cff'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>Support Memory</h1>
+      <p class="tagline">ContextCon Theme 02 · Never Solve It Twice · shared memory via Meko</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="mode-badge" class="badge badge-offline" title="Which Meko backend is actually answering">offline · checking…</span>
+    <div class="mode-toggle" role="group" aria-label="Meko mode">
+      <button id="mode-offline" class="toggle-btn active" type="button">Offline</button>
+      <button id="mode-live" class="toggle-btn" type="button">Live Meko</button>
+    </div>
+    <button id="run-demo" class="btn-primary" type="button">▶ Run the 4-step demo</button>
+  </div>
+</header>
+<p id="mode-note" class="mode-note" hidden></p>
+
+<main class="grid">
+  <!-- Left: incoming tickets -->
+  <section class="col col-left panel">
+    <h2>Incoming tickets</h2>
+    <p class="hint">Seed tickets from the store. Click one to resolve it, or write your own.</p>
+    <div id="ticket-list" class="ticket-list"></div>
+    <form id="compose" class="compose">
+      <label for="issue-input">New issue</label>
+      <textarea id="issue-input" rows="3" placeholder="e.g. My parcel arrived damaged, the mug is cracked. I want a refund."></textarea>
+      <div class="compose-row">
+        <select id="channel-input" aria-label="Channel">
+          <option value="chat">chat</option>
+          <option value="email">email</option>
+          <option value="phone">phone</option>
+        </select>
+        <button type="submit" class="btn-primary">Resolve →</button>
+      </div>
+    </form>
+    <div class="quick">
+      <span>Try:</span>
+      <button type="button" class="chip" data-issue="My parcel arrived damaged, the mug is cracked. I want a refund.">damaged mug → refund</button>
+      <button type="button" class="chip" data-issue="My promo code WELCOME10 says invalid at checkout, but it is still in date.">WELCOME10 invalid</button>
+      <button type="button" class="chip" data-issue="I ordered size M but the shoes are too small. Can I exchange them for size L?">wrong size exchange</button>
+    </div>
+  </section>
+
+  <!-- Centre: agent activity -->
+  <section class="col col-centre panel">
+    <h2>Agent activity</h2>
+    <p class="hint">Triage searches Meko <em>first</em>. Resolver reuses a validated fix or drafts a new one. Reviewer is human.</p>
+    <div id="activity" class="activity">
+      <div class="activity-empty">No ticket resolved yet. Pick a ticket on the left, or run the demo.</div>
+    </div>
+  </section>
+
+  <!-- Right: shared memory + metrics -->
+  <section class="col col-right">
+    <div class="panel">
+      <h2>Shared memory <span id="memory-count" class="count"></span></h2>
+      <p class="hint">Validated fixes every agent can reuse. Datapack: <code>support_memory_datapack</code></p>
+      <div id="memory-list" class="memory-list"></div>
+    </div>
+    <div class="panel metrics">
+      <h2>Metrics</h2>
+      <div id="metric-cards" class="metric-cards"></div>
+      <div id="token-chart" class="chart"></div>
+      <p class="hint" id="metrics-note"></p>
+    </div>
+  </section>
+</main>
+
+<!-- Human review queue -->
+<section class="panel queue">
+  <h2>Human review queue <span id="queue-count" class="count"></span></h2>
+  <p class="hint">Drafts are <strong>never</strong> saved to Meko unreviewed. Correct the draft, then approve &amp; save — the next identical issue is solved instantly from memory.</p>
+  <div id="review-queue" class="review-queue">
+    <div class="queue-empty">Queue is empty. Resolve a new issue (one with no validated fix) and its draft will land here.</div>
+  </div>
+</section>
+
+<!-- Memory graph + timeline -->
+<section class="panel graph-panel">
+  <h2>Memory graph &amp; timeline</h2>
+  <p class="hint">How tickets, fixes, agents and validators connect. Timeline shows when each fix was validated — and when the demo learned a new one.</p>
+  <div class="graph-wrap">
+    <div id="graph" class="graph"></div>
+    <div id="timeline" class="timeline"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Support Memory · ContextCon Theme 02 · Meko is the single context layer for Triage, Resolver and Reviewer. Token counts are estimated (1 token ≈ 4 chars); resolution times are seed-data baselines (new issue ~18 min, reused fix ~5 min).</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

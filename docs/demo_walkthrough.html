@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Memory — Demo Walkthrough (ContextCon)</title>
+<style>
+  :root{--bg:#0b0e17;--panel:#141828;--panel2:#1a1f33;--ink:#eef1f8;--mut:#9aa3b8;
+  --acc:#7c5cff;--grn:#2fd08c;--amb:#ffb454;--red:#ff6b6b;--line:#262c44}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{padding:28px 32px 0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+  h1{font-size:26px;margin:0} h1 span{color:var(--acc)}
+  .sub{color:var(--mut);font-size:14px}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .badge.live{background:#123f2e;color:var(--grn);border:1px solid #1f6b4a}
+  .badge.off{background:#2a2438;color:var(--amb);border:1px solid #5a4a1f}
+  main{max-width:980px;margin:0 auto;padding:18px 24px 40px}
+  .deck{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;min-height:520px;padding:28px 32px;overflow:hidden}
+  .slide{display:none;animation:fade .5s ease}
+  .slide.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  h2{font-size:28px;margin:8px 0 12px}
+  p{color:#d6dbe8;max-width:72ch}
+  .quote{border-left:3px solid var(--acc);padding:6px 16px;color:#e8e4ff;font-style:italic}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card b{font-size:30px;display:block}
+  .card span{color:var(--mut);font-size:13px}
+  .card .up{color:var(--grn)} .card .warn{color:var(--amb)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .pill.ok{background:#123f2e;color:var(--grn)} .pill.stale{background:#3d2c10;color:var(--amb)}
+  .pill.draft{background:#33203a;color:#e0aaff}
+  .trace{background:#0d1020;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:#c8d0e8;white-space:pre-wrap}
+  .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:8px 0 4px}
+  .bar div{height:100%}
+  .bar .meko{background:var(--grn)} .bar .stuff{background:#3a4160}
+  .legend{font-size:13px;color:var(--mut)}
+  .controls{display:flex;align-items:center;gap:12px;margin-top:18px}
+  button{cursor:pointer;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .progress{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--acc);transition:width .5s}
+  .dots{color:var(--mut);font-size:13px;white-space:nowrap}
+  video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+  .fine{color:var(--mut);font-size:13px;margin-top:22px}
+  code{background:#0d1020;border:1px solid var(--line);padding:2px 7px;border-radius:6px;font-size:13px}
+  a{color:#b7a6ff}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Support Memory <span>— Never Solve It Twice</span></h1>
+    <div class="sub">ContextCon: Remember Everything · Theme 02 Agentic Support · Meko is the single context layer</div>
+  </div>
+  <div><span class="badge live">● LIVE Meko</span> <span class="badge off">demo video below</span></div>
+</header>
+<main>
+  <div class="deck" id="deck">
+
+    <section class="slide active" data-title="The problem">
+      <div class="kicker">01 · The problem</div>
+      <h2>One agent fixes it Monday. Another re-diagnoses it Friday.</h2>
+      <p>Every support agent keeps its own history. The knowledge exists — it just isn't shared. A damaged-item refund solved on Monday gets re-diagnosed from scratch on Friday, takes 3× as long, and comes back slightly different.</p>
+      <div class="quote">“The knowledge exists — it just isn't shared.”</div>
+      <p><b>Support Memory</b> gives three agents — Triage, Resolver, and a human Reviewer — one shared memory, built on Meko. One agent's learning becomes every agent's advantage.</p>
+    </section>
+
+    <section class="slide" data-title="Architecture">
+      <div class="kicker">02 · Architecture</div>
+      <h2>Three agents, one Meko datapack</h2>
+      <table>
+        <tr><th>Agent</th><th>Job</th><th>Memory rule</th></tr>
+        <tr><td><b>Triage</b></td><td>Searches Meko <i>first</i>, before any diagnosis</td><td>Read only</td></tr>
+        <tr><td><b>Resolver</b></td><td>Reuses a validated fix, or drafts a new one</td><td>Drafts are never saved</td></tr>
+        <tr><td><b>Reviewer</b> (human)</td><td>Approves or corrects a draft</td><td>Only corrected fixes are written back</td></tr>
+      </table>
+      <p>Datapack: <code>support_memory_datapack</code> · MCP endpoint: <code>https://mcp.mekodata.ai/mcp</code> · Every answer carries a decision trace — what was searched, what was found, who validated it, how many tokens were sent.</p>
+    </section>
+
+    <section class="slide" data-title="Step 1–2 · Reuse">
+      <div class="kicker">03 · Steps 1–2 · The repeat issue</div>
+      <h2>“My mug arrived cracked. I want a refund.”</h2>
+      <p>Triage searches Meko first and finds validated fix <b>T-001</b> — validated by support lead A. Tan, source: ticket T-001 + returns policy v3.2. Resolver reuses it verbatim. <span class="pill ok">✓ reused · score 0.78 live</span></p>
+      <div class="trace">Resolver: Apologise, ask for a photo of the damage, issue a full refund
+to the original payment method within 3–5 business days, and offer a
+free replacement or 10% off the next order. No return required.
+  action:        reuse_validated_fix
+  memory hit:    T-001 (score 0.78)
+  source:        ticket T-001 + returns policy v3.2
+  validated by:  human reviewer: A. Tan (support lead)
+  tokens sent:   73 (vs 764 if full history stuffed) — 90% fewer</div>
+    </section>
+
+    <section class="slide" data-title="Step 3 · Learn">
+      <div class="kicker">04 · Step 3 · The new issue</div>
+      <h2>“My promo code WELCOME10 says invalid.”</h2>
+      <p>Meko has no validated fix, so the Resolver drafts one — and the draft lands in the <b>human review queue</b>, clearly labelled unvalidated. <span class="pill draft">draft · unvalidated</span></p>
+      <p>A human corrects it: the code needs a <b>$50 minimum spend</b> and <b>excludes sale items</b> — that is why it shows invalid, not because it expired. <b>Only that corrected fix is saved to Meko</b>, as T-NEW-1.</p>
+      <div class="trace">Human correction: WELCOME10 needs a minimum spend of $50 and excludes
+sale items. Check the cart total and excluded categories first, then
+either apply the code once the cart qualifies or offer an equivalent
+10% code that covers sale items.
+Saved to Meko datapack: T-NEW-1 (validated_fix=True)</div>
+    </section>
+
+    <section class="slide" data-title="Step 4 · Remember">
+      <div class="kicker">05 · Step 4 · The same issue again</div>
+      <h2>Ten minutes later, the same promo issue. Solved instantly.</h2>
+      <p>Triage finds T-NEW-1 — the fix the team learned one step ago — and Resolver reuses it. <span class="pill ok">✓ reused · score 0.67 live</span></p>
+      <div class="cards">
+        <div class="card"><b>2/3</b><span>issues solved from memory (67%)</span></div>
+        <div class="card"><b class="up">92% fewer</b><span>tokens: 198 sent vs 2,383 stuffing full history</span></div>
+        <div class="card"><b class="up">~26 min</b><span>saved (seed baselines: 18 min new vs 5 min reused)</span></div>
+        <div class="card"><b>5</b><span>validated fixes (4 seeded + 1 learned)</span></div>
+      </div>
+      <p class="legend">Token counts estimated at 1 token ≈ 4 chars. Measured live against Meko, 2026-12-05.</p>
+    </section>
+
+    <section class="slide" data-title="Memory graph">
+      <div class="kicker">06 · Memory graph &amp; timeline</div>
+      <h2>The memory itself, as a graph</h2>
+      <p>16 nodes, 26 edges — computed from real Triage searches, every edge citing a ticket. Fixes connect to their tickets, validators and agents; T-NEW-1 is linked <i>learned from</i> T-005.</p>
+      <div class="cards">
+        <div class="card"><b>16</b><span>nodes: 5 fixes, 5 tickets, 3 people, 3 agents</span></div>
+        <div class="card"><b>26</b><span>edges, each with ticket evidence</span></div>
+        <div class="card"><b>2026-11-03 → 12-05</b><span>timeline: validated fixes, then the learned fix</span></div>
+      </div>
+      <p><b>Stale memory:</b> the returns policy changed to v3.3 — a photo is now required <i>before</i> a refund, and the 10% offer is gone — so T-001 is flagged <span class="pill stale">stale · needs re-validation</span> and is <b>never silently reused</b> until a human re-validates it. T-002, T-003 and T-004 are current.</p>
+    </section>
+
+    <section class="slide" data-title="What-if">
+      <div class="kicker">07 · What-if · With Meko vs without it</div>
+      <h2>Same issues, two worlds</h2>
+      <p>Computed from real Resolver/Triage runs — the same three issues, once with the shared memory, once with every agent starting from zero.</p>
+      <div class="bar"><div class="meko" style="width:10%"></div><div class="stuff" style="width:90%"></div></div>
+      <p class="legend"><span style="color:var(--grn)">■</span> With Meko: 270 tokens · <span style="color:#8b93ad">■</span> Without Meko: 2,631 tokens</p>
+      <div class="cards">
+        <div class="card"><b>3/3 vs 0/3</b><span>reused with Meko vs without it</span></div>
+        <div class="card"><b class="up">2,361 tokens</b><span>saved — 89.7% fewer (est.)</span></div>
+        <div class="card"><b class="up">39 min</b><span>saved — 15 min vs 54 min</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Video">
+      <div class="kicker">08 · Recorded demo</div>
+      <h2>Watch it run</h2>
+      <p>The screen recording below drives the real UI in live Meko mode — mode toggle, the 4-step demo, the review queue, the graph and the metrics. Captions are baked into the video.</p>
+      <video id="demovideo" controls preload="metadata" src="demo-video/support-memory-demo.webm">
+        Your browser does not support the video tag.
+      </video>
+      <p class="fine">If the video above does not play, it has not been recorded in this environment yet — run <code>python3 scripts/record_demo.py</code> (needs Playwright + Chromium) and re-open this page. The slides above are the full walkthrough either way.</p>
+    </section>
+
+    <section class="slide" data-title="Close">
+      <div class="kicker">09 · Close</div>
+      <h2>One agent's learning becomes every agent's advantage.</h2>
+      <p>Support Memory. Three agents, one Meko datapack, and a memory that stays honest — validated by humans, audited end to end, and never solved twice.</p>
+      <div class="cards">
+        <div class="card"><b>30%</b><span>Use of Meko — one shared datapack, search-first, traces</span></div>
+        <div class="card"><b>25%</b><span>Impact — repeat issues, real support pain, measured savings</span></div>
+        <div class="card"><b>20%</b><span>Technical — live Meko verified, 20/20 tests pass</span></div>
+        <div class="card"><b>15%</b><span>Innovation — governed, human-validated shared memory</span></div>
+      </div>
+      <p class="fine">Run it: <code>pip install -r requirements.txt && python3 src/app.py</code> → <code>http://127.0.0.1:8000</code> · Terminal demo: <code>python3 src/demo.py --live</code> · Submit before Jan 17, 2027 11:59 PM PT.</p>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button class="ghost" id="prev">← Prev</button>
+    <button id="next">Next →</button>
+    <div class="progress"><i id="bar" style="width:11%"></i></div>
+    <div class="dots"><span id="idx">1 / 9</span> · <span id="clock">auto-advances in 12s</span></div>
+  </div>
+  <p class="fine">Auto-advances every 12 seconds (about 2 minutes for the full deck). Hover the deck to pause. All numbers are measured from real runs — live Meko or local fallback, labelled on each slide; token counts estimated at 1 token ≈ 4 chars. No Meko responses are invented.</p>
+</main>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0, timer=null, left=12;
+  var idx=document.getElementById('idx'), bar=document.getElementById('bar'),
+      clock=document.getElementById('clock'), deck=document.getElementById('deck');
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    idx.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    left=12; clock.textContent='auto-advances in 12s';
+  }
+  function tick(){ left--; if(left<=0){show(i+1)} else {clock.textContent='auto-advances in '+left+'s'} }
+  function start(){ if(!timer) timer=setInterval(tick,1000) }
+  function stop(){ clearInterval(timer); timer=null; clock.textContent='paused — hover out to resume' }
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  deck.addEventListener('mouseenter',stop);
+  deck.addEventListener('mouseleave',start);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')show(i+1); if(e.key==='ArrowLeft')show(i-1);
+  });
+  show(0); start();
+})();
+</script>
+</body>
+</html>

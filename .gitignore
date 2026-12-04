@@ -1,0 +1,6 @@
+.env
+data/local_datapack.json
+__pycache__/
+*.pyc
+.venv/
+docs/demo-video/
