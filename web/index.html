@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support Memory — Never Solve It Twice</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6cff'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff8a70'/%3E%3Ccircle cx='11' cy='14' r='1.8' fill='%234a3b32'/%3E%3Ccircle cx='21' cy='14' r='1.8' fill='%234a3b32'/%3E%3Cpath d='M12 20 Q16 23 20 20' stroke='%234a3b32' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="logo">S</div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="27" r="22" fill="#ffb59e"/><circle cx="26" cy="27" r="22" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M26 4 Q30 0 34 3 Q30 6 26 6" fill="#8fce9e"/><circle cx="18" cy="25" r="2.4" fill="#4a3b32"/><circle cx="34" cy="25" r="2.4" fill="#4a3b32"/><circle cx="13.5" cy="30" r="3.2" fill="#ff9d9d" opacity=".75"/><circle cx="38.5" cy="30" r="3.2" fill="#ff9d9d" opacity=".75"/><path d="M20 32 Q26 37 32 32" stroke="#4a3b32" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
     <div>
-      <h1>Support Memory</h1>
-      <p class="tagline">ContextCon Theme 02 · Never Solve It Twice · shared memory via Meko</p>
+      <h1>Support <em>Memory</em></h1>
+      <p class="tagline">ContextCon Theme 02 · Agentic Support · shared memory via Meko</p>
     </div>
   </div>
   <div class="top-actions">
@@ -26,6 +26,68 @@
   </div>
 </header>
 <p id="mode-note" class="mode-note" hidden></p>
+
+<!-- Hero: the story in one screen, with Momo the memory buddy -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="mascot" aria-hidden="true"><svg viewBox="0 0 132 132">
+      <ellipse cx="66" cy="118" rx="34" ry="7" fill="#ffd6e0" opacity=".7"/>
+      <circle cx="66" cy="64" r="50" fill="#ffb59e"/>
+      <circle cx="66" cy="64" r="50" fill="none" stroke="#fff" stroke-width="4"/>
+      <path d="M66 14 Q74 2 86 8 Q76 16 66 16" fill="#8fce9e"/>
+      <path d="M66 14 Q58 4 48 8 Q56 16 66 16" fill="#a8d8b5"/>
+      <path d="M42 46 Q48 40 54 46" stroke="#4a3b32" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M78 46 Q84 40 90 46" stroke="#4a3b32" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="66" r="8" fill="#ff9d9d" opacity=".8"/>
+      <circle cx="98" cy="66" r="8" fill="#ff9d9d" opacity=".8"/>
+      <path d="M54 72 Q66 82 78 72" stroke="#4a3b32" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle cx="52" cy="58" r="2" fill="#fff" opacity=".9"/><circle cx="80" cy="58" r="2" fill="#fff" opacity=".9"/>
+    </svg></div>
+    <div class="hero-copy">
+  <span class="speech">嗨，我是 Momo，你的记忆小伙伴！</span><br>
+  <span class="eyebrow">● ContextCon · Theme 02 — Agentic Support</span>
+  <h2>Never solve<br>it <span class="peach">twice.</span></h2>
+  <p class="lede">One agent fixes a damaged-item refund on Monday. On Friday, another agent
+  gets the same issue — and starts from zero. <b>Support Memory</b> gives three
+  agents one shared memory on <b>Meko</b>, so a solved issue is never solved
+  again. A human validates every fix before it enters memory.</p>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hs-value mint" id="hs-reuse" data-target="67" data-suffix="%">0%</div><div class="hs-label">of demo issues solved from memory</div></div>
+    <div class="hero-stat"><div class="hs-value mint" id="hs-tokens" data-target="92" data-suffix="%">0%</div><div class="hs-label">fewer tokens than stuffing all history</div></div>
+    <div class="hero-stat"><div class="hs-value" id="hs-time" data-target="26" data-suffix=" min">0 min</div><div class="hs-label">saved per 3-issue demo loop (seed baselines)</div></div>
+    <div class="hero-stat"><div class="hs-value" id="hs-fixes" data-target="4" data-suffix="">0</div><div class="hs-label">validated fixes in shared memory</div></div>
+  </div>
+</section>
+
+<!-- Before / after Meko -->
+<section class="vs-panel">
+  <div class="panel">
+    <h2>Before Meko <span class="accent">vs</span> with Meko <span class="count">same 3 issues, real runs</span></h2>
+    <p class="hint">The what-if comparison resolves the same issues twice — once with shared memory, once diagnosing from scratch. Token counts estimated (1 token ≈ 4 chars); times are seed-data baselines.</p>
+    <div class="vs-grid">
+      <div class="vs-card without">
+        <h3>✕ WITHOUT MEKO — every agent on its own</h3>
+        <div class="vs-row"><span>Issues reused from memory</span><b>0 / 3 · 0%</b></div>
+        <div class="vs-bar"><i style="width:0%"></i></div>
+        <div class="vs-row"><span>Tokens sent</span><b>2,631</b></div>
+        <div class="vs-bar"><i style="width:100%"></i></div>
+        <div class="vs-row"><span>Time to resolve</span><b>54 min</b></div>
+        <div class="vs-bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="vs-card with">
+        <h3>✓ WITH MEKO — one shared datapack</h3>
+        <div class="vs-row"><span>Issues reused from memory</span><b>3 / 3 · 100%</b></div>
+        <div class="vs-bar"><i class="vs-animate" data-w="100" style="width:0%"></i></div>
+        <div class="vs-row"><span>Tokens sent</span><b>270 — 89.7% fewer</b></div>
+        <div class="vs-bar"><i class="vs-animate" data-w="10" style="width:0%"></i></div>
+        <div class="vs-row"><span>Time to resolve</span><b>15 min — 39 min saved</b></div>
+        <div class="vs-bar"><i class="vs-animate" data-w="28" style="width:0%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <main class="grid">
   <!-- Left: incoming tickets -->
@@ -55,7 +117,7 @@
 
   <!-- Centre: agent activity -->
   <section class="col col-centre panel">
-    <h2>Agent activity</h2>
+    <h2>Agent activity <span class="count">live trace</span></h2>
     <p class="hint">Triage searches Meko <em>first</em>. Resolver reuses a validated fix or drafts a new one. Reviewer is human.</p>
     <div id="activity" class="activity">
       <div class="activity-empty">No ticket resolved yet. Pick a ticket on the left, or run the demo.</div>
@@ -70,7 +132,7 @@
       <div id="memory-list" class="memory-list"></div>
     </div>
     <div class="panel metrics">
-      <h2>Metrics</h2>
+      <h2>Metrics <span class="count">counting up</span></h2>
       <div id="metric-cards" class="metric-cards"></div>
       <div id="token-chart" class="chart"></div>
       <p class="hint" id="metrics-note"></p>
@@ -78,6 +140,7 @@
   </section>
 </main>
 
+<div class="section-wrap">
 <!-- Human review queue -->
 <section class="panel queue">
   <h2>Human review queue <span id="queue-count" class="count"></span></h2>
@@ -89,16 +152,27 @@
 
 <!-- Memory graph + timeline -->
 <section class="panel graph-panel">
-  <h2>Memory graph &amp; timeline</h2>
-  <p class="hint">How tickets, fixes, agents and validators connect. Timeline shows when each fix was validated — and when the demo learned a new one.</p>
+  <h2>Memory graph &amp; timeline <span class="count">hover a node</span></h2>
+  <p class="hint">How tickets, fixes, agents and validators connect — hover or tap a node to light up its edges. Timeline shows when each fix was validated — and when the demo learned a new one.</p>
   <div class="graph-wrap">
-    <div id="graph" class="graph"></div>
+    <div>
+      <svg id="graph-svg" class="graph-svg" viewBox="0 0 640 460" role="img" aria-label="Memory graph"></svg>
+      <div class="graph-legend">
+        <span><i style="background:#8fce9e"></i>validated fix</span>
+        <span><i style="background:#b7a6ff"></i>agent</span>
+        <span><i style="background:#ffcf5c"></i>ticket</span>
+        <span><i style="background:#d8c9bd"></i>validator</span>
+      </div>
+      <div id="graph-detail" class="graph-detail">Hover a node to see what it is and how it connects. When a fix is reused, its edges light up mint.</div>
+      <div id="graph" class="graph" hidden></div>
+    </div>
     <div id="timeline" class="timeline"></div>
   </div>
 </section>
+</div>
 
 <footer>
-  <p>Support Memory · ContextCon Theme 02 · Meko is the single context layer for Triage, Resolver and Reviewer. Token counts are estimated (1 token ≈ 4 chars); resolution times are seed-data baselines (new issue ~18 min, reused fix ~5 min).</p>
+  <p>Support Memory · ContextCon Theme 02 · Meko is the single context layer for Triage, Resolver and Reviewer. Token counts are estimated (1 token ≈ 4 chars); resolution times are seed-data baselines (new issue ~18 min, reused fix ~5 min). What-if numbers are measured from real runs of the same issues, with vs without Meko.</p>
 </footer>
 
 <script src="/static/app.js"></script>

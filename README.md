@@ -8,14 +8,18 @@ Meko). $10,000 prize pool. Submissions due **Jan 17, 2027 11:59 PM PT
 (Jan 18, 2027 15:59 SGT)**. Every project must use Meko as its context
 layer.
 
-**Status — v3 (2026-12-05):** working web UI, two new memory features
-(memory graph + stale-memory detection), live Meko verified end to end,
-real demo video recorded (`docs/demo-video/support-memory-demo.webm`,
-89 s, live mode, captions baked in) and a self-playing walkthrough in
-`docs/demo_walkthrough.html`. Remaining before submission: push to a
-public GitHub repo (one command, see below — GitHub OAuth is not
-connected in this environment) and submit on HackerEarth with the repo
-+ video links.
+**Status — v4 (2026-12-05):** visual redesign for wow — "memory mint"
+design system, cinematic hero with counting stats, Before/After Meko
+panel, interactive SVG memory graph (hover a node, its edges light
+up), memory-hit pulse/glow, animated token bars. New demo video
+`docs/demo-video/support-memory-demo-v4.webm` (90 s, live mode,
+captions baked in; re-record with `python3 scripts/record_demo.py`).
+Tests 20/20, live demo verified (reuse 2/3, 198 vs 2,383 tokens,
+92% fewer), live datapack left in clean seed state (4 fixes).
+Remaining before submission: push the new commits to the public
+GitHub repo (see below) and submit on HackerEarth with the repo +
+video links. The v3 video is kept at
+`docs/demo-video/support-memory-demo.webm`.
 
 ## The problem
 
@@ -80,14 +84,38 @@ ensures the 4 validated seed fixes are present, so step 3 is genuinely
 new on every live run too. `--live` with no credentials configured
 refuses to run instead of silently falling back.
 
-## Web UI (v3)
+## Web UI (v4)
 
-A dark, single-page support desk. One command, no build step:
+A dark, single-page support desk with a "memory mint" (#35f2a0)
+design system. One command, no build step:
 
 ```bash
 pip install -r requirements.txt   # fastapi + uvicorn (already in .venv/)
-python3 src/app.py                # -> http://127.0.0.1:8000
+PORT=8001 python3 src/app.py     # -> http://127.0.0.1:8001 (8000 is often taken here; PORT env var overrides)
 ```
+
+- **Hero:** "Never solve it twice." with counting stats (67% reuse,
+  92% fewer tokens, ~26 min saved, validated-fix count from the live
+  datapack) and a **Before Meko vs with Meko** panel (same 3 issues,
+  real runs: 0/3, 2,631 tokens, 54 min vs 3/3, 270 tokens, 15 min).
+- **Left:** incoming ticket stream (the 12 seed tickets) + a compose
+  box — type any issue and watch it resolve live.
+- **Centre:** agent activity — Triage → Resolver → Reviewer, with the
+  decision trace, token line and provenance chips for every answer.
+  A reused fix pulses with a mint glow and lights its graph edges.
+- **Right:** shared-memory panel (validated fixes with source ticket +
+  human validator) and a metrics dashboard (reuse rate, tokens saved,
+  time saved, with an animated tokens-with-Meko vs stuffing chart).
+- **Review queue:** a draft (unvalidated) fix lands here with an
+  editable textarea; Approve/Correct + Save writes it back to Meko
+  and it appears in the memory panel.
+- **"Run the 4-step demo"** button runs the whole loop in the UI.
+- **Memory graph:** a real interactive SVG (not a text list) — hover
+  or tap a node to light up its edges and see its relations in the
+  detail box; fixes, tickets, agents and validators are colour-coded.
+- **Mode toggle (Live / Offline):** every API response carries
+  `"mode"`, and the badge shows it honestly — live only when
+  `MEKO_MCP_URL` + `MEKO_API_KEY` are configured.
 
 - **Left:** incoming ticket stream (the 12 seed tickets) + a compose
   box — type any issue and watch it resolve live.
@@ -218,8 +246,8 @@ Two live-mode details worth knowing:
 - [x] Web UI (FastAPI + single-page frontend, verified by curl + live browser run)
 - [x] Memory graph + stale-memory detection + what-if comparison (20/20 tests pass)
 - [x] Demo walkthrough (`docs/demo_walkthrough.html`, self-playing; video recording script in `docs/demo_script.md`)
-- [x] Demo video recorded — `docs/demo-video/support-memory-demo.webm` (89 s, live Meko, captions baked in; re-record anytime with `python3 scripts/record_demo.py`)
-- [ ] Public GitHub repo with setup instructions (this README)
+- [x] Demo video recorded — `docs/demo-video/support-memory-demo-v4.webm` (90 s, live Meko, captions baked in; re-record anytime with `python3 scripts/record_demo.py`); v3 video kept alongside
+- [ ] Public GitHub repo with setup instructions (this README) — v4 commits are local only so far; push with `git push` once the remote is set (repo already exists at https://github.com/chenhuiyu/support-memory)
 - [ ] Optional docs: architecture + token/relevance metrics (this repo)
 - [ ] Submit on HackerEarth before Jan 17, 2027 11:59 PM PT
 

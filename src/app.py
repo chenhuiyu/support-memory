@@ -50,6 +50,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agents import BASELINE_NEW_MINUTES, BASELINE_REUSE_MINUTES, Resolver, Reviewer, Triage
+from features import check_stale
 from meko_client import MekoClient, MemoryRecord
 
 DATAPACK = "support_memory_datapack"
@@ -289,6 +290,17 @@ def memory(live: bool | None = Query(default=None)):
         "source": source,
         "fixes": fixes,
     }
+    if live_error:
+        payload["live_error"] = live_error
+    return payload
+
+
+@app.get("/api/stale")
+def stale(live: bool | None = Query(default=None)):
+    """Gentle stale-memory check: which validated fixes cite an old policy version."""
+    client, live_error = make_client(live)
+    report = check_stale(client)
+    payload: dict = {"mode": client.mode, **report}
     if live_error:
         payload["live_error"] = live_error
     return payload
@@ -634,4 +646,5 @@ app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
+    uvicorn.run(app, host="127.0.0.1",
+                port=int(os.environ.get("PORT", "8000")), log_level="info")

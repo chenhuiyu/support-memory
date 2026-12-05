@@ -1,25 +1,28 @@
-"""Record the Support Memory demo video with headless Chromium.
+"""Record the Support Memory v5 demo video with headless Chromium.
 
-Runs the real UI (python3 src/app.py) in live Meko mode, drives it
-with Playwright against the system Chromium, and records the screen
-to docs/demo-video/support-memory-demo.webm (Playwright video).
+Runs the real v5 UI (python3 src/app.py) in live Meko mode, drives it
+with Playwright against Playwright's own Chromium, and records the
+screen to docs/demo-video/support-memory-demo-v5.webm.
 
-Captions are overlaid on the page itself (a fixed bar at the bottom),
-so the video is understandable without audio.
+Captions are overlaid on the page itself (a fixed bar at the bottom,
+peach border to match the v5 cute theme), so the video is understandable
+without audio. Target length ~2:30, hard limit under 5:00.
+
+The UI runs on PORT 8001 by default (8000 is often taken by another
+local server in this environment); override with PORT env var.
 
 Requirements (one-off):
     <repo>/.venv/bin/pip install playwright
-    Chromium at /opt/meta-chromium/chrome (or set CHROME_PATH)
+    <repo>/.venv/bin/python -m playwright install chromium
 
 Usage:
     python3 scripts/record_demo.py
-    # then check docs/demo-video/support-memory-demo.webm
-    # (ffprobe it for duration; target < 5:00)
+    # then check docs/demo-video/support-memory-demo-v5.webm
+    # (ffprobe it for duration; target ~2:30, < 5:00)
 
 After recording, the live datapack holds the demo's learned fix
-(T-NEW-1) — reset it with:
-    python3 -c "import sys; sys.path.insert(0,'src'); from meko_client import MekoClient; c=MekoClient(live=True); print('deleted', c.reset_live_demo_state())"
-    python3 src/seed_live.py   # expect added=0 skipped=4
+(T-NEW-1, plus a login fix from the review-queue beat) — reset it with:
+    python3 src/demo.py --live     # leaves the datapack in clean seed state
 """
 from __future__ import annotations
 
@@ -32,17 +35,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEO_DIR = ROOT / "docs" / "demo-video"
+PORT = os.environ.get("PORT", "8001")
+URL = f"http://127.0.0.1:{PORT}/"
 # Browser: Playwright's own Chromium (downloaded via
 # `.venv/bin/python -m playwright install chromium`) by default;
 # override with CHROME_PATH. The system /opt/meta-chromium/chrome is
 # a Muse build that refuses to start under Playwright.
 CHROME = os.environ.get("CHROME_PATH", "")
-URL = "http://127.0.0.1:8000/"
 
 CAPTION_CSS = """
 #demo-caption{position:fixed;left:0;right:0;bottom:0;z-index:9999;
-background:rgba(10,12,20,.92);color:#f5f7fa;font:600 19px/1.45 system-ui,sans-serif;
-padding:14px 28px;text-align:center;border-top:2px solid #7c5cff}
+background:rgba(255,247,239,.96);color:#4a3b32;font:800 20px/1.45 system-ui,sans-serif;
+padding:15px 30px;text-align:center;border-top:3px solid #ff8a70}
 """
 
 
@@ -72,8 +76,7 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
 
     VIDEO_DIR.mkdir(parents=True, exist_ok=True)
-    # Clean offline seed so the UI opens on 4 validated fixes, not on
-    # leftovers from an earlier terminal demo run.
+    # Clean offline seed so the UI opens on 4 validated fixes.
     local_state = ROOT / "data" / "local_datapack.json"
     if local_state.exists():
         local_state.unlink()
@@ -82,6 +85,7 @@ def main() -> int:
         cwd=ROOT,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        env={**os.environ, "PORT": PORT},
     )
     try:
         wait_for_server()
@@ -94,9 +98,9 @@ def main() -> int:
                 launch_kwargs["executable_path"] = CHROME
             browser = p.chromium.launch(**launch_kwargs)
             ctx = browser.new_context(
-                viewport={"width": 1280, "height": 800},
+                viewport={"width": 1440, "height": 900},
                 record_video_dir=str(VIDEO_DIR),
-                record_video_size={"width": 1280, "height": 800},
+                record_video_size={"width": 1440, "height": 900},
             )
             page = ctx.new_page()
             page.add_init_script(
@@ -105,60 +109,78 @@ def main() -> int:
                 f"document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(s));"
             )
             page.goto(URL, wait_until="networkidle")
-            page.wait_for_timeout(1000)
+            page.wait_for_timeout(2600)
 
-            caption(page, "Support Memory — three agents, one shared memory, built on Meko.")
-            page.wait_for_timeout(5000)
+            # 0:00 — cinematic opening on the hero
+            caption(page, "One agent fixes it on Monday. On Friday, another agent starts from zero.")
+            page.wait_for_timeout(4500)
+            caption(page, "Meet Momo — three agents, one shared memory, built on Meko.")
+            page.locator(".hero-stats").scroll_into_view_if_needed()
+            page.wait_for_timeout(3500)
 
+            # 0:12 — live badge
             page.click("#mode-live")
             page.wait_for_selector("#mode-badge:text-matches('live', 'i')", timeout=30000)
-            caption(page, "Live Meko: the badge up top proves this is the real datapack, not a mock.")
-            page.wait_for_timeout(4000)
+            caption(page, "Live Meko — the badge proves this is the real datapack, not a mock.")
+            page.evaluate("window.scrollTo(0,0)")
+            page.wait_for_timeout(2500)
 
-            caption(page, "Run the 4-step demo: a repeat issue, a new issue, a human correction, instant reuse.")
+            # 0:22 — run the demo (live MCP reset+seed is slow; wait for the button)
+            caption(page, "Watch: a repeat issue, a new issue, a human correction — then instant reuse.")
             page.click("#run-demo")
-            page.wait_for_timeout(6000)
-
-            caption(page, "Step 1–2: damaged mug, refund. Triage searched Meko first and found validated fix T-001.")
+            page.wait_for_selector("#run-demo:not([disabled])", timeout=90000)
             page.locator("#activity").scroll_into_view_if_needed()
-            page.wait_for_timeout(8000)
+            caption(page, "Step 1: damaged mug, refund. Triage searched Meko first — validated fix T-001, score 0.76.")
+            page.wait_for_timeout(5000)
 
-            caption(page, "The trace shows the source ticket, the human validator, and the tokens sent.")
-            page.locator("#memory-list").scroll_into_view_if_needed()
-            page.wait_for_timeout(8000)
+            # 0:50 — provenance + tokens
+            caption(page, "The trace cites the source ticket, the human validator, and the tokens sent.")
+            page.wait_for_timeout(5000)
 
-            caption(page, "Step 3: a brand-new issue — no validated fix, so the draft goes to a human.")
+            # 1:00 — the human correction becomes memory (review queue beat)
+            caption(page, "A brand-new issue has no fix yet — so the draft goes to a human, not into memory.")
             page.locator("#issue-input").fill(
                 "I cannot log in — the reset-password email never arrives."
             )
             page.locator("#compose button[type='submit']").click()
-            page.wait_for_timeout(5000)
+            page.wait_for_timeout(4000)
             page.locator("#review-queue").scroll_into_view_if_needed()
-            page.wait_for_timeout(6000)
-
             caption(page, "A human corrects the draft — only the corrected fix is saved to Meko.")
+            page.wait_for_timeout(3500)
             save_btn = page.locator("#review-queue .btn-save").first
             if save_btn.is_visible():
                 save_btn.click()
-                page.wait_for_timeout(5000)
+                page.wait_for_timeout(3500)
 
-            caption(page, "Memory graph: every fix, ticket, validator and agent — every edge cites a ticket.")
-            page.locator("#graph").scroll_into_view_if_needed()
-            page.wait_for_timeout(9000)
+            # 1:25 — interactive memory graph
+            caption(page, "The memory itself, as a graph — hover a node and its edges light up.")
+            page.locator("#graph-svg").scroll_into_view_if_needed()
+            page.wait_for_timeout(1000)
+            box = page.locator("#graph-svg .g-node").first.bounding_box()
+            if box:
+                page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.wait_for_timeout(6000)
 
-            caption(page, "Metrics: 2 of 3 issues solved from memory, 92% fewer tokens, ~26 minutes saved.")
+            # 1:40 — before / after + metrics, counting up
+            caption(page, "Same issues without Meko: 0 reused, 2,631 tokens, 54 minutes. With Meko: 3 of 3, 270 tokens, 15 minutes.")
+            page.locator(".vs-panel").scroll_into_view_if_needed()
+            page.wait_for_timeout(7000)
+            caption(page, "Demo loop: 2 of 3 issues solved from memory — 92% fewer tokens, ~26 minutes saved.")
             page.locator("#metric-cards").scroll_into_view_if_needed()
-            page.wait_for_timeout(9000)
+            page.wait_for_timeout(7000)
 
+            # 2:05 — close on the hero
             caption(page, "Support Memory — one agent's learning becomes every agent's advantage.")
             page.evaluate("window.scrollTo(0,0)")
-            page.wait_for_timeout(6000)
+            page.wait_for_timeout(5000)
 
             video_path = page.video.path() if page.video else None
             ctx.close()
             browser.close()
             if video_path:
-                stable = VIDEO_DIR / "support-memory-demo.webm"
+                stable = VIDEO_DIR / "support-memory-demo-v5.webm"
+                if stable.exists():
+                    stable.unlink()
                 Path(video_path).rename(stable)
                 print(f"Video: {stable}")
             else:

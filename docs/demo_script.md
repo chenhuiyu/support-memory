@@ -1,44 +1,52 @@
-# Demo script — Support Memory (UI-based, ~4 minutes, for the submission video)
+# Demo script — Support Memory v5 — Momo cute edition (UI-based, ~1:40, for the submission video)
 
-Record the web UI running at `http://127.0.0.1:8000` (start it with
-`python3 src/app.py`). No facecam needed; speak over the screen, in
-English, following the timings below. Total: ~4:00, leaving margin
-under the 5-minute limit. Before recording, click **Live Meko** in the
-mode toggle so the badge reads "live" — the demo then runs against the
-real Meko datapack (the video shows the badge, so the live claim is
-visible on screen). Run `python3 src/demo.py --live` once beforehand
-to confirm the live datapack is in its clean seed state (4 fixes).
+Record the v5 web UI running at `http://127.0.0.1:8001` (start it with
+`PORT=8001 python3 src/app.py` — port 8000 is often taken in this
+environment). No facecam needed; speak over the screen, in English,
+following the timings below. Total: ~2:30, well under the 5-minute
+limit. The video is recorded by `python3 scripts/record_demo.py`
+→ `docs/demo-video/support-memory-demo-v5.webm` (captions baked in).
 
-## 0:00–0:25 — The problem (Impact, 25%)
+Before recording, click **Live Meko** in the mode toggle so the badge
+reads "live" — the demo then runs against the real Meko datapack (the
+video shows the badge, so the live claim is visible on screen). Run
+`python3 src/demo.py --live` once beforehand to confirm the live
+datapack is in its clean seed state (4 fixes).
 
-On screen: the UI, ticket stream on the left.
+## The story (one line)
 
-> "Every support team has this problem. One agent fixes a damaged-item
-> refund on Monday. On Friday, another agent gets the same issue,
-> starts from zero, and gives a slightly different answer. The
-> knowledge exists — it just isn't shared. Support Memory fixes that:
-> three agents, one shared memory, built on Meko."
+"One agent fixes it on Monday. On Friday, another agent starts from
+zero — unless they share a memory."
 
-## 0:25–0:55 — The architecture (Use of Meko, 30%)
+## 0:00–0:12 — Cinematic opening (Impact, 25%)
 
-On screen: the three columns — tickets, agent activity, shared memory.
+On screen: the hero — "Never solve it twice." and the counting stats.
 
-> "Triage searches Meko before it diagnoses anything. Resolver reuses
-> a validated fix, or drafts a new one. And a human reviewer is the
-> only one who can write a fix into memory. So agents learn from each
-> other — but they can never poison each other's memory with a guess.
-> Everything you see here is one Meko datapack, live — see the badge
-> up top."
+> "One agent fixes a damaged-item refund on Monday. On Friday, another
+> agent gets the same issue, starts from zero, and gives a slightly
+> different answer. The knowledge exists — it just isn't shared.
+> Support Memory fixes that: three agents, one shared memory, built
+> on Meko."
 
-## 0:55–1:50 — Run the 4-step demo (Use of Meko, 30%)
+## 0:12–0:22 — Live proof (Use of Meko, 30%)
+
+On screen: click **Live Meko**; the badge flips to Live Meko.
+
+> "This is live — see the badge. Triage searches Meko before it
+> diagnoses anything. Resolver reuses a validated fix, or drafts a new
+> one. And a human reviewer is the only one who can write a fix into
+> memory. Agents learn from each other — but they can never poison
+> each other's memory with a guess."
+
+## 0:22–1:00 — The 4-step demo (Use of Meko, 30%)
 
 Click **Run the 4-step demo**. Let the steps animate; pause on each.
 
 > "Step one: a customer reports a damaged mug and wants a refund.
-> Triage searches Meko first, finds validated fix T-001, validated by
-> a support lead. Resolver reuses it verbatim — look at the trace:
-> source ticket, validator, tokens sent. It didn't re-diagnose
-> anything."
+> Triage searches Meko first, finds validated fix T-001 — score 0.76,
+> validated by a support lead. Resolver reuses it verbatim — look at
+> the trace: source ticket, validator, tokens sent. It didn't
+> re-diagnose anything. The memory card pulses when it's reused."
 >
 > "Step two is new: a promo code that says invalid. Meko has no
 > validated fix, so the Resolver drafts one — and the draft lands in
@@ -51,35 +59,38 @@ Click **Run the 4-step demo**. Let the steps animate; pause on each.
 
 On screen: the review queue while the draft is there; the memory
 panel after the save (5 fixes, T-NEW-1 listed with its validator).
+The recording also resolves a login issue live to show the queue
+approve-and-save beat.
 
-## 1:50–2:40 — Memory graph + stale memory (Innovation, 15%)
+## 1:00–1:40 — Memory graph + before/after (Innovation, 15%)
 
-Scroll to **Memory graph & timeline**.
+Scroll to **Memory graph & timeline**, hover a node.
 
 > "This is the memory itself, as a graph: fixes, tickets, validators,
-> agents — every edge cites a ticket. And memory goes stale. Our
-> returns policy changed to v3.3 — a photo is now required before a
-> refund, and the 10% offer is gone — so the old T-001 fix is flagged
-> stale and is never silently reused. A human re-validates it, and
-> only then does it come back."
+> agents — hover a node and its edges light up, every edge cites a
+> ticket. And memory goes stale. Our returns policy changed to v3.3 —
+> a photo is now required before a refund, and the 10% offer is gone —
+> so the old T-001 fix is flagged stale and is never silently reused.
+> A human re-validates it, and only then does it come back."
 
-On screen: the graph (16 nodes, 26 edges) and the timeline; if the
-stale badge is visible on T-001, point at it.
+On screen: the graph (hover lights up the Resolver node's edges) and
+the timeline; then the **Before Meko vs with Meko** panel.
 
-## 2:40–3:30 — Metrics + what-if (Technical, 20%)
+> "Same issues, two ways. Without Meko: nothing reused, 2,631 tokens,
+> 54 minutes. With Meko: all three reused, 270 tokens, 15 minutes.
+> That's the whole point."
 
-On screen: the Metrics panel and the token chart.
+## 1:40–2:10 — Metrics, counting up (Technical, 20%)
 
-> "Across the demo: two out of three issues solved from memory, 198
-> tokens sent instead of 2,383 by stuffing the full history every
-> time — 92% fewer — and about 26 minutes saved. And the what-if: the
-> same issues without Meko would be zero reused, 2,631 tokens, 54
-> minutes. That's the whole point — one agent's learning becomes every
-> agent's advantage."
+On screen: the Metrics panel — numbers count up.
 
-## 3:30–4:00 — Close
+> "Across the demo loop: two out of three issues solved from memory,
+> 198 tokens sent instead of 2,383 by stuffing the full history every
+> time — 92% fewer — and about 26 minutes saved."
 
-On screen: the full UI, metrics panel.
+## 2:10–2:30 — Close
+
+On screen: back to the hero.
 
 > "Support Memory. Three agents, one Meko datapack, and a memory that
 > stays honest — validated by humans, audited end to end, and never
@@ -87,14 +98,14 @@ On screen: the full UI, metrics panel.
 
 ## Checklist before recording
 
-- [ ] Start the UI: `python3 src/app.py` → `http://127.0.0.1:8000`.
+- [ ] Start the UI: `PORT=8001 python3 src/app.py` → `http://127.0.0.1:8001`.
 - [ ] Click **Live Meko**; confirm the badge says live and the memory
       panel shows 4 fixes (clean seed). If it shows 5, run
       `python3 src/demo.py --live` once to reset it.
-- [ ] Record in one take; the script is timed to the actual UI.
-- [ ] Keep the video under 5 minutes (target ~4:00).
+- [ ] Record with `python3 scripts/record_demo.py`; keep the video
+      under 5 minutes (target ~2:30).
 - [ ] Upload the repo to a public GitHub repo first, so the video
       description can link it.
-- [ ] After recording, the live datapack ends with T-NEW-1 saved by
-      the demo — run `python3 src/demo.py --live` once to leave it in
-      the clean seed state (4 fixes).
+- [ ] After recording, the live datapack ends with T-NEW-1 (and the
+      login fix) saved by the demo — run `python3 src/demo.py --live`
+      once to leave it in the clean seed state (4 fixes).
